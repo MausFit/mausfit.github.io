@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MausFit · Entrena fuerza con un plan</title>
   <meta name="description" content="Rutinas, progreso, calculadoras e inteligencia artificial en tu propio móvil. MausFit es gratis, sin anuncios y sin cuenta obligatoria.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffc933" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0d">
   <meta property="og:title" content="MausFit · Entrena fuerza con un plan">
   <meta property="og:description" content="Rutinas, progreso y calculadoras. Gratis, sin anuncios y con tus datos en tu móvil.">
   <meta property="og:image" content="https://mausfit.github.io/icon.png">
@@ -42,8 +41,8 @@
   <div class="ancho">
     <a class="marca" href="./"><img src="icon.png" alt="" width="36" height="36">MausFit</a>
     <nav aria-label="Secciones">
-      <a href="#funciones">Qué hace</a>
       <a href="#capturas">Pantallas</a>
+      <a href="#funciones">Qué hace</a>
       <a href="#herramientas">Herramientas</a>
       <a href="#metodos">Métodos</a>
       <a href="#datos">Tus datos</a>
@@ -53,55 +52,61 @@
 </header>
 
 <main id="inicio">
-  <section class="portada">
-    <div class="ancho">
+  <section class="ancho cabecera">
+    <div class="panel inicio">
+      <img src="icon.png" alt="" width="128" height="128">
       <div>
-        <h1>Entrena fuerza con un plan</h1>
-        <p>MausFit organiza tus rutinas, propone el peso de cada serie y te enseña cómo mejora cada músculo. Es gratis y no tiene anuncios.</p>
-        <div class="acciones">
-          <a class="boton pronto" role="link" aria-disabled="true" data-descarga="Descargar para Android">Disponible próximamente</a>
-          <button class="enlace" type="button" data-compartir><svg aria-hidden="true"><use href="#i-share"/></svg><span aria-live="polite">Compartir</span></button>
-        </div>
-        <p class="nota" data-version>Versión de prueba en desarrollo. Todavía no se puede descargar.</p>
+        <h1>MausFit</h1>
+        <p>Entrena fuerza con un plan y mira cómo mejora cada músculo.</p>
       </div>
-      <div class="moviles" aria-hidden="true"><img src="img/explorar.webp" alt="" width="600" height="1238"><img src="img/progreso.webp" alt="" width="600" height="1238"></div>
+      <div class="acciones">
+        <a class="boton pronto" role="link" aria-disabled="true" data-descarga="Descargar para Android">Disponible próximamente</a>
+        <button class="boton claro" type="button" data-compartir><svg aria-hidden="true"><use href="#i-share"/></svg><span aria-live="polite">Compartir</span></button>
+      </div>
+      <p class="nota" data-version>Versión de prueba en desarrollo. Todavía no se puede descargar.</p>
     </div>
+    <ul class="cifras" aria-label="MausFit en cifras">
+      <li class="panel"><strong>+850</strong>ejercicios</li>
+      <li class="panel"><strong>9</strong>métodos para progresar</li>
+      <li class="panel"><strong>0 €</strong>sin anuncios ni compras</li>
+      <li class="panel"><strong>16+</strong>edad mínima</li>
+    </ul>
   </section>
 
-  <section id="funciones" class="ancho bloque tres">
-    <div><h2>Entrena</h2><ul class="lista">
+  <section id="capturas" class="ancho carrusel" aria-label="Pantallas de la app">
+      <ul class="pista capturas">
+          <li><button type="button" class="promo"><span>Progreso por músculo</span><img src="img/progreso.webp" alt="Pantalla Progreso: un ratón con cada músculo coloreado según su rango de fuerza" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo"><span>Rutinas para tu objetivo</span><img src="img/explorar.webp" alt="Pantalla Explorar con rutinas y su eficacia para el objetivo elegido" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo"><span>Aprende la técnica</span><img src="img/ejercicio.webp" alt="Ficha del press de banca con los músculos implicados y la técnica" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo"><span>Tu evolución, en gráficas</span><img src="img/evolucion.webp" alt="Pantalla Mi evolución con gráficas de entrenos, volumen, series y tiempo" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo"><span>Los discos, sin cuentas</span><img src="img/discos.webp" alt="Calculadora de discos: cuáles van en cada lado de la barra" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo"><span>Cuida tu constancia</span><img src="img/calendario.webp" alt="Calendario con los días entrenados" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo"><span>Calorías y macros</span><img src="img/nutricion.webp" alt="Calculadora de calorías y macronutrientes" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo"><span>Consulta tus dudas</span><img src="img/sabio.webp" alt="Pantalla Ratón Sabio con guías y herramientas" width="600" height="1238"></button></li>
+        </ul>
+  </section>
+
+  <section id="funciones" class="ancho bloque">
+    <h2>Qué puedes hacer</h2>
+    <div class="tres">
+      <div class="panel"><svg aria-hidden="true"><use href="#i-plates"/></svg><h3>Entrena</h3><ul class="lista">
       <li>Más de 850 ejercicios, con los músculos que trabajan y su técnica.</li>
       <li>Rutinas y planes por objetivo, nivel, material y tiempo, o los que crees tú.</li>
       <li>Peso recomendado según tu última sesión.</li></ul></div>
-    <div><h2>Mide</h2><ul class="lista">
+      <div class="panel"><svg aria-hidden="true"><use href="#i-rm"/></svg><h3>Mide</h3><ul class="lista">
       <li>Récords, volumen, series y tiempo en gráficas.</li>
       <li>Medidas corporales y fotos de progreso.</li>
       <li>Siete rangos de fuerza por músculo, de Hierro a Maestro.</li></ul></div>
-    <div><h2>Aprende</h2><ul class="lista">
+      <div class="panel"><svg aria-hidden="true"><use href="#i-book"/></svg><h3>Aprende</h3><ul class="lista">
       <li>Guías de respiración, técnica y seguridad.</li>
       <li>Diccionario del gimnasio con más de 500 términos.</li>
       <li>Ratón Sabio, un asistente de IA opcional que funciona sin conexión. Necesita 6 GB de RAM y descargar 1,1 GB.</li></ul></div>
-  </section>
-
-  <section id="capturas" class="banda">
-    <div class="ancho bloque carrusel">
-      <h2>Así es por dentro</h2>
-      <ul class="pista capturas">
-          <li><button type="button" class="promo amarillo"><span>Mira crecer cada músculo</span><img src="img/progreso.webp" alt="Pantalla Progreso: un ratón con cada músculo coloreado según su rango de fuerza" width="600" height="1238"></button></li>
-          <li><button type="button" class="promo grafito"><span>Rutinas para tu objetivo</span><img src="img/explorar.webp" alt="Pantalla Explorar con rutinas y su eficacia para el objetivo elegido" width="600" height="1238"></button></li>
-          <li><button type="button" class="promo crema"><span>Aprende la técnica</span><img src="img/ejercicio.webp" alt="Ficha del press de banca con los músculos implicados y la técnica" width="600" height="1238"></button></li>
-          <li><button type="button" class="promo grafito"><span>Tu evolución, en gráficas</span><img src="img/evolucion.webp" alt="Pantalla Mi evolución con gráficas de entrenos, volumen, series y tiempo" width="600" height="1238"></button></li>
-          <li><button type="button" class="promo amarillo"><span>Los discos, sin cuentas</span><img src="img/discos.webp" alt="Calculadora de discos: cuáles van en cada lado de la barra" width="600" height="1238"></button></li>
-          <li><button type="button" class="promo grafito"><span>Cuida tu constancia</span><img src="img/calendario.webp" alt="Calendario con los días entrenados" width="600" height="1238"></button></li>
-          <li><button type="button" class="promo crema"><span>Calorías y macros</span><img src="img/nutricion.webp" alt="Calculadora de calorías y macronutrientes" width="600" height="1238"></button></li>
-          <li><button type="button" class="promo grafito"><span>Consulta tus dudas</span><img src="img/sabio.webp" alt="Pantalla Ratón Sabio con guías y herramientas" width="600" height="1238"></button></li>
-        </ul>
     </div>
   </section>
 
-  <section id="herramientas" class="ancho bloque">
-    <h2>Todo en la misma app</h2>
-    <ul class="rejilla">
+  <section id="herramientas" class="ancho bloque carrusel">
+    <h2>Herramientas</h2>
+    <ul class="pista" tabindex="0" aria-label="Herramientas">
           <li class="tarjeta"><svg aria-hidden="true"><use href="#i-plates"/></svg><h3>Calculadora de discos</h3><p>Qué discos van en cada lado de la barra.</p></li>
           <li class="tarjeta"><svg aria-hidden="true"><use href="#i-rm"/></svg><h3>Repetición máxima</h3><p>Estima tu máximo sin tener que probarlo.</p></li>
           <li class="tarjeta"><svg aria-hidden="true"><use href="#i-fire"/></svg><h3>Calentamiento</h3><p>Series de aproximación hasta tu peso de trabajo.</p></li>
@@ -115,7 +120,7 @@
   </section>
 
   <section id="metodos" class="ancho bloque carrusel">
-    <h2>Nueve métodos para progresar</h2>
+    <h2>Métodos de entrenamiento</h2>
     <ul class="pista" tabindex="0" aria-label="Métodos de entrenamiento">
           <li class="tarjeta metodo"><h3>Método Bilbo</h3><p>Una serie al fallo con ~50 % del RM, sumando 2,5 kg cada sesión.</p></li>
           <li class="tarjeta metodo"><h3>5×5 lineal</h3><p>5 series de 5 y +2,5 kg cada vez que completas todas.</p></li>
@@ -129,11 +134,11 @@
         </ul>
   </section>
 
-  <section id="datos" class="banda">
-    <div class="ancho bloque">
+  <section id="datos" class="ancho bloque">
+    <div class="panel grande">
       <h2>Tus datos son tuyos</h2>
       <p>MausFit no tiene servidores propios, ni publicidad, ni seguimiento. No necesitas crear una cuenta.</p>
-      <ul class="rejilla dos">
+      <ul class="dos">
         <li><svg aria-hidden="true"><use href="#i-lock"/></svg><div><h3>Cifrados en tu móvil</h3><p>Perfil, sesiones, medidas y notas se guardan en una base de datos cifrada.</p></div></li>
         <li><svg aria-hidden="true"><use href="#i-cloud"/></svg><div><h3>Copia opcional en tu Google Drive</h3><p>MausFit pide acceso a Google Drive solo si activas la copia automática. Tus datos y fotos se cifran antes de subirse a una carpeta privada de la app, que no puede ver el resto de tu Drive.</p></div></li>
         <li><svg aria-hidden="true"><use href="#i-robot"/></svg><div><h3>IA sin conexión</h3><p>El asistente se ejecuta dentro del móvil. Tus preguntas no salen de él.</p></div></li>
@@ -144,7 +149,7 @@
   </section>
 
   <div class="ancho bloque mitades">
-    <section id="preguntas">
+    <section id="preguntas" class="panel grande">
       <h2>Preguntas frecuentes</h2>
         <details class="pregunta"><summary>¿Está terminada?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>No. MausFit está en desarrollo y cambia con frecuencia. Cuando haya una versión para descargar, la encontrarás en esta página.</p></details>
         <details class="pregunta"><summary>¿Cómo se instala?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>MausFit no está en Google Play: se instala con un archivo APK. Cuando el botón Descargar esté activo, púlsalo desde tu móvil, abre el archivo y, si Android lo pide, autoriza a tu navegador a instalar aplicaciones.</p></details>
@@ -153,7 +158,7 @@
         <details class="pregunta"><summary>¿Qué móvil necesito para la IA?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Uno con al menos 6 GB de RAM y espacio para descargar unos 1,1 GB. El resto de la app funciona sin ella.</p></details>
         <details class="pregunta"><summary>¿Habrá versión para iPhone?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>De momento, MausFit es solo para Android.</p></details>
     </section>
-    <section>
+    <section class="panel grande">
       <h2>Antes de usarla</h2>
       <ul class="lista">
         <li>Es un proyecto personal y gratuito en desarrollo: puede tener errores.</li>
