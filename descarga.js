@@ -13,8 +13,9 @@ fetch('https://api.github.com/repos/MausFit/mausfit.github.io/releases?per_page=
       b.textContent = b.dataset.descarga;
     });
     const fecha = new Date(v.published_at).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-    document.querySelectorAll('[data-version]').forEach((t) => {
-      t.textContent = `Versión ${v.tag_name.replace(/^v/, '')} · ${fecha} · ${Math.round(apk.size / 1e6)} MB · Android 7 o superior`;
-    });
+    const poner = (dato, texto) => { document.querySelector(`[${dato}]`).textContent = texto; };
+    poner('data-numero', v.tag_name.replace(/^v/, ''));
+    poner('data-tamano', `${Math.round(apk.size / 1e6)} MB`);
+    poner('data-version', `Versión de prueba, en desarrollo. Publicada el ${fecha}.`);
   })
   .catch(() => {});

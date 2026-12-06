@@ -3,157 +3,222 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MausFit · La app gratuita para entrenar fuerza</title>
+  <title>MausFit: rutinas y progreso de fuerza · App para Android</title>
   <meta name="description" content="Rutinas, progreso, calculadoras e inteligencia artificial en tu propio móvil. MausFit es gratis, sin anuncios y sin cuenta obligatoria.">
-  <meta name="theme-color" content="#0b0b0d">
-  <meta property="og:title" content="MausFit · La app gratuita para entrenar fuerza">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="MausFit: rutinas y progreso de fuerza">
   <meta property="og:description" content="Rutinas, progreso y calculadoras. Gratis, sin anuncios y con tus datos en tu móvil.">
   <meta property="og:image" content="https://mausfit.github.io/icon.png">
   <meta property="og:url" content="https://mausfit.github.io/">
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="estilo.css">
   <script src="descarga.js" defer></script>
+  <script src="ficha.js" defer></script>
 </head>
 <body>
+<svg hidden>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M18 16.08C17.24 16.08 16.56 16.38 16.04 16.85L8.91 12.7C8.96 12.47 9 12.24 9 12S8.96 11.53 8.91 11.3L15.96 7.19C16.5 7.69 17.21 8 18 8C19.66 8 21 6.66 21 5S19.66 2 18 2 15 3.34 15 5C15 5.24 15.04 5.47 15.09 5.7L8.04 9.81C7.5 9.31 6.79 9 6 9C4.34 9 3 10.34 3 12S4.34 15 6 15C6.79 15 7.5 14.69 8.04 14.19L15.16 18.34C15.11 18.55 15.08 18.77 15.08 19C15.08 20.61 16.39 21.91 18 21.91S20.92 20.61 20.92 19C20.92 17.39 19.61 16.08 18 16.08M18 4C18.55 4 19 4.45 19 5S18.55 6 18 6 17 5.55 17 5 17.45 4 18 4M6 13C5.45 13 5 12.55 5 12S5.45 11 6 11 7 11.45 7 12 6.55 13 6 13M18 20C17.45 20 17 19.55 17 19S17.45 18 18 18 19 18.45 19 19 18.55 20 18 20Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M17,19H7V5H17M17,1H7C5.89,1 5,1.89 5,3V21A2,2 0 0,0 7,23H17A2,2 0 0,0 19,21V3C19,1.89 18.1,1 17,1Z"/></symbol>
+  <symbol id="i-plates" viewBox="0 0 24 24"><path d="M12 5C10.89 5 10 5.89 10 7S10.89 9 12 9 14 8.11 14 7 13.11 5 12 5M22 1V6H20V4H4V6H2V1H4V3H20V1H22M15 11.26V23H13V18H11V23H9V11.26C6.93 10.17 5.5 8 5.5 5.5L5.5 5H7.5L7.5 5.5C7.5 8 9.5 10 12 10S16.5 8 16.5 5.5L16.5 5H18.5L18.5 5.5C18.5 8 17.07 10.17 15 11.26Z"/></symbol>
+  <symbol id="i-rm" viewBox="0 0 24 24"><path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M19 19H5V5H19V19M6.2 7.7H11.2V9.2H6.2V7.7M13 15.8H18V17.3H13V15.8M13 13.2H18V14.7H13V13.2M8 18H9.5V16H11.5V14.5H9.5V12.5H8V14.5H6V16H8V18M14.1 10.9L15.5 9.5L16.9 10.9L18 9.9L16.6 8.5L18 7.1L16.9 6L15.5 7.4L14.1 6L13 7.1L14.4 8.5L13 9.9L14.1 10.9Z"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M17.66 11.2C17.43 10.9 17.15 10.64 16.89 10.38C16.22 9.78 15.46 9.35 14.82 8.72C13.33 7.26 13 4.85 13.95 3C13 3.23 12.17 3.75 11.46 4.32C8.87 6.4 7.85 10.07 9.07 13.22C9.11 13.32 9.15 13.42 9.15 13.55C9.15 13.77 9 13.97 8.8 14.05C8.57 14.15 8.33 14.09 8.14 13.93C8.08 13.88 8.04 13.83 8 13.76C6.87 12.33 6.69 10.28 7.45 8.64C5.78 10 4.87 12.3 5 14.47C5.06 14.97 5.12 15.47 5.29 15.97C5.43 16.57 5.7 17.17 6 17.7C7.08 19.43 8.95 20.67 10.96 20.92C13.1 21.19 15.39 20.8 17.03 19.32C18.86 17.66 19.5 15 18.56 12.72L18.43 12.46C18.22 12 17.66 11.2 17.66 11.2M14.5 17.5C14.22 17.74 13.76 18 13.4 18.1C12.28 18.5 11.16 17.94 10.5 17.28C11.69 17 12.4 16.12 12.61 15.23C12.78 14.43 12.46 13.77 12.33 13C12.21 12.26 12.23 11.63 12.5 10.94C12.69 11.32 12.89 11.7 13.13 12C13.9 13 15.11 13.44 15.37 14.8C15.41 14.94 15.43 15.08 15.43 15.23C15.46 16.05 15.1 16.95 14.5 17.5H14.5Z"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M20,10C18.58,7.57 15.5,6.69 13,8V3H11V8C8.5,6.69 5.42,7.57 4,10C2,13 7,22 9,22C11,22 11,21 12,21C13,21 13,22 15,22C17,22 22,13 20,10M18.25,13.38C17.63,15.85 16.41,18.12 14.7,20C14.5,20 14.27,19.9 14.1,19.75C12.87,18.76 11.13,18.76 9.9,19.75C9.73,19.9 9.5,20 9.3,20C7.59,18.13 6.36,15.85 5.75,13.39C5.5,12.66 5.45,11.87 5.66,11.12C6.24,10.09 7.32,9.43 8.5,9.4C9.06,9.41 9.61,9.54 10.11,9.79L11,10.24H13L13.89,9.79C14.39,9.54 14.94,9.41 15.5,9.4C16.68,9.43 17.76,10.08 18.34,11.11C18.55,11.86 18.5,12.65 18.25,13.38M11,5C5.38,8.07 4.11,3.78 4.11,3.78C4.11,3.78 6.77,0.19 11,5Z"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 24 24"><path d="M17.5 15.5C17.5 16.61 16.61 17.5 15.5 17.5S13.5 16.61 13.5 15.5 14.4 13.5 15.5 13.5 17.5 14.4 17.5 15.5M8.5 13.5C7.4 13.5 6.5 14.4 6.5 15.5S7.4 17.5 8.5 17.5 10.5 16.61 10.5 15.5 9.61 13.5 8.5 13.5M23 15V18C23 18.55 22.55 19 22 19H21V20C21 21.11 20.11 22 19 22H5C3.9 22 3 21.11 3 20V19H2C1.45 19 1 18.55 1 18V15C1 14.45 1.45 14 2 14H3C3 10.13 6.13 7 10 7H11V5.73C10.4 5.39 10 4.74 10 4C10 2.9 10.9 2 12 2S14 2.9 14 4C14 4.74 13.6 5.39 13 5.73V7H14C17.87 7 21 10.13 21 14H22C22.55 14 23 14.45 23 15M21 16H19V14C19 11.24 16.76 9 14 9H10C7.24 9 5 11.24 5 14V16H3V17H5V20H19V17H21V16Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5.81,2C4.83,2.09 4,3 4,4V20C4,21.05 4.95,22 6,22H18C19.05,22 20,21.05 20,20V4C20,2.89 19.1,2 18,2H12V9L9.5,7.5L7,9V2H6C5.94,2 5.87,2 5.81,2M12,13H13A1,1 0 0,1 14,14V18H13V16H12V18H11V14A1,1 0 0,1 12,13M12,14V15H13V14H12M15,15H18V16L16,19H18V20H15V19L17,16H15V15Z"/></symbol>
+  <symbol id="i-tape" viewBox="0 0 24 24"><path d="M9,5A7,7 0 0,1 16,12H17V15H16V19H9A7,7 0 0,1 2,12A7,7 0 0,1 9,5M9,8A4,4 0 0,0 5,12A4,4 0 0,0 9,16A4,4 0 0,0 13,12A4,4 0 0,0 9,8M17,17H22V19L22,21H20V19H17V17Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M20,4H16.83L15,2H9L7.17,4H4A2,2 0 0,0 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6A2,2 0 0,0 20,4M20,18H4V6H8.05L9.88,4H14.12L15.95,6H20V18M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15Z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M19 3H18V1H16V3H8V1H6V3H5C3.9 3 3 3.9 3 5V19C3 20.11 3.9 21 5 21H19C20.11 21 21 20.11 21 19V5C21 3.9 20.11 3 19 3M19 19H5V9H19V19M5 7V5H19V7H5M10.56 17.46L16.5 11.53L15.43 10.47L10.56 15.34L8.45 13.23L7.39 14.29L10.56 17.46Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M12,17C10.89,17 10,16.1 10,15C10,13.89 10.89,13 12,13A2,2 0 0,1 14,15A2,2 0 0,1 12,17M18,20V10H6V20H18M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6C4.89,22 4,21.1 4,20V10C4,8.89 4.89,8 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6.5 18H13V20H6.5C5 20 3.69 19.5 2.61 18.43C1.54 17.38 1 16.09 1 14.58C1 13.28 1.39 12.12 2.17 11.1S4 9.43 5.25 9.15C5.67 7.62 6.5 6.38 7.75 5.43S10.42 4 12 4C13.95 4 15.6 4.68 16.96 6.04C18.08 7.16 18.73 8.5 18.93 10C18.23 10 17.56 10.19 16.95 10.46C16.84 9.31 16.38 8.31 15.54 7.46C14.56 6.5 13.38 6 12 6S9.44 6.5 8.46 7.46C7.5 8.44 7 9.62 7 11H6.5C5.53 11 4.71 11.34 4.03 12.03C3.34 12.71 3 13.53 3 14.5S3.34 16.29 4.03 17C4.71 17.66 5.53 18 6.5 18M23 17.3V20.8C23 21.4 22.4 22 21.7 22H16.2C15.6 22 15 21.4 15 20.7V17.2C15 16.6 15.6 16 16.2 16V14.5C16.2 13.1 17.6 12 19 12S21.8 13.1 21.8 14.5V16C22.4 16 23 16.6 23 17.3M20.5 14.5C20.5 13.7 19.8 13.2 19 13.2S17.5 13.7 17.5 14.5V16H20.5V14.5Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M22 6C22 4.9 21.1 4 20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6M20 6L12 11L4 6H20M20 18H4V8L12 13L20 8V18Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M21,11C21,16.55 17.16,21.74 12,23C6.84,21.74 3,16.55 3,11V5L12,1L21,5V11M12,21C15.75,20 19,15.54 19,11.22V6.3L12,3.18L5,6.3V11.22C5,15.54 8.25,20 12,21M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L18,9"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/></symbol>
+</svg>
+<a class="saltar" href="#inicio">Saltar al contenido</a>
 <header class="barra">
   <div class="ancho">
-    <a class="marca" href="#inicio"><img src="icon.png" alt="" width="38" height="38">MausFit</a>
+    <a class="marca" href="./"><img src="icon.png" alt="" width="36" height="36">MausFit</a>
     <nav aria-label="Secciones">
-      <a href="#funciones">Funciones</a>
-      <a href="#privacidad">Privacidad</a>
-      <a href="#instalar">Instalación</a>
+      <a href="#capturas">Capturas</a>
+      <a href="#herramientas">Herramientas</a>
+      <a href="#metodos">Métodos</a>
+      <a href="#datos">Privacidad</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
-    <a class="boton chico" href="#instalar">Descargar</a>
   </div>
 </header>
 
-<main id="inicio">
-  <section class="portada">
-    <div class="ancho">
-      <div>
-        <span class="etiqueta">Versión de prueba · en desarrollo</span>
-        <h1>Entrena con un plan. <em>Progresa de verdad.</em></h1>
-        <p class="grande">MausFit organiza tus rutinas, propone el peso de cada serie y te enseña cómo mejora cada músculo. Gratis y sin anuncios.</p>
-        <div class="botones">
-          <a class="boton pronto" aria-disabled="true" data-descarga="Descargar para Android">Próximamente en Android</a>
-          <a class="boton claro" href="#funciones">Ver funciones</a>
-        </div>
-        <p class="suave" data-version>Para Android 7 o superior</p>
-      </div>
-      <div class="pareja">
-        <div class="movil"><img src="img/explorar.webp" alt="" width="600" height="1238"></div>
-        <div class="movil"><img src="img/progreso.webp" alt="Pantalla Progreso: un ratón musculado con cada músculo coloreado según su rango de fuerza" width="600" height="1238"></div>
-      </div>
+<main id="inicio" class="ancho">
+  <section class="ficha" aria-labelledby="nombre">
+    <img class="icono" src="icon.png" alt="Icono de MausFit: la silueta de un ratón" width="240" height="240">
+    <div class="titulo">
+      <h1 id="nombre">MausFit: rutinas y progreso de fuerza</h1>
+      <p class="autor">MausFit</p>
+      <p class="suave">Sin anuncios · Sin compras en la app</p>
     </div>
-  </section>
-
-  <section class="cifras" aria-label="MausFit en cifras">
-    <ul class="ancho">
-      <li><strong>+850</strong>ejercicios</li>
-      <li><strong>9</strong>métodos de entrenamiento</li>
-      <li><strong>+500</strong>términos explicados</li>
-      <li><strong>0 €</strong>sin anuncios ni pagos</li>
+    <ul class="datos" aria-label="Datos de la app">
+      <li><strong>Gratis</strong><span>Sin pagos</span></li>
+      <li><strong>16+</strong><span>Edad mínima</span></li>
+      <li><strong>Android 7</strong><span>O superior</span></li>
+      <li><strong data-numero>Prueba</strong><span data-tamano>En desarrollo</span></li>
     </ul>
+    <div class="acciones">
+      <a class="boton pronto" role="link" aria-disabled="true" data-descarga="Instalar">Próximamente</a>
+      <button class="enlace" type="button" data-compartir><svg aria-hidden="true"><use href="#i-share"/></svg><span aria-live="polite">Compartir</span></button>
+    </div>
+    <p class="nota"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-version>Versión de prueba en desarrollo. Todavía no se puede descargar.</span></p>
   </section>
 
-  <div class="ancho" id="funciones">
-    <section class="funcion">
-      <div>
-        <h2>Rutinas que encajan contigo</h2>
-        <p>Elige entre rutinas, planes de varias semanas y métodos conocidos, o crea los tuyos desde cero.</p>
-        <ul>
-          <li>Filtros por objetivo, nivel, material y tiempo</li>
-          <li>Porcentaje de eficacia para tu objetivo, explicado</li>
-          <li>Peso recomendado según tu última sesión</li>
+  <div class="columnas">
+    <div class="principal">
+      <section id="capturas" class="carrusel" aria-label="Capturas de pantalla">
+        <ul class="pista capturas">
+          <li><button type="button" class="promo amarillo"><span>Mira crecer cada músculo</span><img src="img/progreso.webp" alt="Pantalla Progreso: un ratón con cada músculo coloreado según su rango de fuerza" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo grafito"><span>Rutinas para tu objetivo</span><img src="img/explorar.webp" alt="Pantalla Explorar con rutinas y su eficacia para el objetivo elegido" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo crema"><span>Aprende la técnica</span><img src="img/ejercicio.webp" alt="Ficha del press de banca con los músculos implicados y la técnica" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo grafito"><span>Tu evolución, en gráficas</span><img src="img/evolucion.webp" alt="Pantalla Mi evolución con gráficas de entrenos, volumen, series y tiempo" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo amarillo"><span>Los discos, sin cuentas</span><img src="img/discos.webp" alt="Calculadora de discos: cuáles van en cada lado de la barra" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo grafito"><span>Cuida tu constancia</span><img src="img/calendario.webp" alt="Calendario con los días entrenados" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo crema"><span>Calorías y macros</span><img src="img/nutricion.webp" alt="Calculadora de calorías y macronutrientes" width="600" height="1238"></button></li>
+          <li><button type="button" class="promo grafito"><span>Consulta tus dudas</span><img src="img/sabio.webp" alt="Pantalla Ratón Sabio con guías y herramientas" width="600" height="1238"></button></li>
         </ul>
-      </div>
-      <div class="movil"><img loading="lazy" src="img/explorar.webp" alt="Pantalla Explorar con rutinas y su eficacia para el objetivo elegido" width="600" height="1238"></div>
-    </section>
-    <section class="funcion">
-      <div>
-        <h2>Tu evolución, a la vista</h2>
-        <p>Cada sesión queda registrada y se convierte en gráficas claras, sin hojas de cálculo.</p>
-        <ul>
-          <li>Récords, volumen, series y tiempo</li>
-          <li>Medidas corporales y fotos de progreso</li>
-          <li>Siete rangos de fuerza por músculo, de Hierro a Maestro</li>
+      </section>
+
+      <section>
+        <h2>Acerca de esta app</h2>
+        <p>MausFit organiza tus rutinas, propone el peso de cada serie y te enseña cómo mejora cada músculo. Elige entre rutinas, planes y métodos conocidos, o crea los tuyos desde cero.</p>
+        <details class="mas">
+          <summary><span class="abrir">Leer más</span><span class="cerrar">Leer menos</span></summary>
+          <h3>Entrena con un plan</h3>
+          <ul>
+            <li>Más de 850 ejercicios, con los músculos que trabajan y su técnica.</li>
+            <li>Filtros por objetivo, nivel, material y tiempo.</li>
+            <li>Peso recomendado según tu última sesión.</li>
+          </ul>
+          <h3>Mide tu progreso</h3>
+          <ul>
+            <li>Récords, volumen, series y tiempo en gráficas.</li>
+            <li>Medidas corporales y fotos de progreso.</li>
+            <li>Siete rangos de fuerza por músculo, de Hierro a Maestro.</li>
+          </ul>
+          <h3>Aprende</h3>
+          <ul>
+            <li>Guías de respiración, técnica y seguridad.</li>
+            <li>Diccionario del gimnasio con más de 500 términos.</li>
+            <li>Ratón Sabio, un asistente de IA opcional que funciona sin conexión. Necesita 6 GB de RAM y una descarga de 1,1 GB.</li>
+          </ul>
+          <p class="suave">MausFit ofrece información general de entrenamiento y nutrición. No sustituye el consejo de un profesional sanitario.</p>
+        </details>
+        <ul class="chips" aria-label="Categorías"><li>Salud y bienestar</li><li>Fuerza</li><li>Hipertrofia</li><li>Sin conexión</li></ul>
+      </section>
+
+      <section id="herramientas" class="carrusel">
+        <h2>Herramientas incluidas</h2>
+        <ul class="pista" tabindex="0" aria-label="Herramientas incluidas">
+          <li class="tarjeta"><svg aria-hidden="true"><use href="#i-plates"/></svg><h3>Calculadora de discos</h3><p>Qué discos van en cada lado de la barra.</p></li>
+          <li class="tarjeta"><svg aria-hidden="true"><use href="#i-rm"/></svg><h3>Repetición máxima</h3><p>Estima tu máximo sin tener que probarlo.</p></li>
+          <li class="tarjeta"><svg aria-hidden="true"><use href="#i-fire"/></svg><h3>Calentamiento</h3><p>Series de aproximación hasta tu peso de trabajo.</p></li>
+          <li class="tarjeta"><svg aria-hidden="true"><use href="#i-food"/></svg><h3>Nutrición</h3><p>Calorías y macronutrientes para tu objetivo.</p></li>
+          <li class="tarjeta"><svg aria-hidden="true"><use href="#i-robot"/></svg><h3>Ratón Sabio</h3><p>Asistente de IA que responde dentro del móvil.</p></li>
+          <li class="tarjeta"><svg aria-hidden="true"><use href="#i-book"/></svg><h3>Diccionario</h3><p>Más de 500 términos del gimnasio explicados.</p></li>
+          <li class="tarjeta"><svg aria-hidden="true"><use href="#i-tape"/></svg><h3>Medidas</h3><p>Peso, contornos y grasa corporal a lo largo del tiempo.</p></li>
+          <li class="tarjeta"><svg aria-hidden="true"><use href="#i-camera"/></svg><h3>Fotos de progreso</h3><p>Compara tu cambio. Se guardan en tu móvil.</p></li>
+          <li class="tarjeta"><svg aria-hidden="true"><use href="#i-calendar"/></svg><h3>Calendario</h3><p>Los días que has entrenado, de un vistazo.</p></li>
         </ul>
-      </div>
-      <div class="movil"><img loading="lazy" src="img/evolucion.webp" alt="Pantalla Mi evolución con gráficas de entrenos, volumen, series y tiempo" width="600" height="1238"></div>
-    </section>
-    <section class="funcion">
-      <div>
-        <h2>Aprende a hacerlo bien</h2>
-        <p>Cada ejercicio tiene su ficha con los músculos que trabaja y cómo se hace.</p>
-        <ul>
-          <li>Guías de respiración, técnica y seguridad</li>
-          <li>Diccionario del gimnasio de la A a la Z</li>
-          <li>Ratón Sabio: un asistente de IA opcional que funciona sin conexión</li>
+      </section>
+
+      <section id="metodos" class="carrusel">
+        <h2>9 métodos de entrenamiento</h2>
+        <ul class="pista" tabindex="0" aria-label="Métodos de entrenamiento">
+          <li class="tarjeta metodo"><h3>Método Bilbo</h3><p>Una serie al fallo con ~50 % del RM, sumando 2,5 kg cada sesión.</p></li>
+          <li class="tarjeta metodo"><h3>5×5 lineal</h3><p>5 series de 5 y +2,5 kg cada vez que completas todas.</p></li>
+          <li class="tarjeta metodo"><h3>Ciclo de 4 semanas</h3><p>Semanas de 5, 3 y 1 repeticiones con porcentajes fijos, y una de descarga.</p></li>
+          <li class="tarjeta metodo"><h3>Doble progresión</h3><p>3 series de 8 a 12: primero más repeticiones, después más peso.</p></li>
+          <li class="tarjeta metodo"><h3>Ondulante (DUP)</h3><p>Cada sesión cambia: pesada, media y ligera.</p></li>
+          <li class="tarjeta metodo"><h3>Por esfuerzo (RPE 8)</h3><p>3 series dejando 2 repeticiones en reserva.</p></li>
+          <li class="tarjeta metodo"><h3>Rest-pause</h3><p>1 serie casi al fallo y 2 mini series tras 15 s.</p></li>
+          <li class="tarjeta metodo"><h3>Series descendentes</h3><p>3 tramos sin descanso bajando el peso un 20 % cada vez.</p></li>
+          <li class="tarjeta metodo"><h3>Niveles de intensidad</h3><p>El ejercicio principal, pesado: 5×3 al 85 %.</p></li>
         </ul>
-      </div>
-      <div class="movil"><img loading="lazy" src="img/ejercicio.webp" alt="Ficha del press de banca con los músculos implicados y la técnica" width="600" height="1238"></div>
-    </section>
-    <section class="funcion">
-      <div>
-        <h2>Las cuentas, resueltas</h2>
-        <p>Calculadoras pensadas para usarlas entre serie y serie.</p>
-        <ul>
-          <li>Discos que van en cada lado de la barra</li>
-          <li>Repetición máxima y series de calentamiento</li>
-          <li>Calorías y macronutrientes para tu objetivo</li>
+      </section>
+
+      <section id="datos">
+        <h2>Seguridad de los datos</h2>
+        <p>MausFit no tiene servidores propios, ni publicidad, ni seguimiento. No necesitas crear una cuenta.</p>
+        <div class="recuadro">
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-lock"/></svg><div><strong>Datos cifrados en tu móvil</strong><p>Perfil, sesiones, medidas y notas se guardan en una base de datos cifrada.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-cloud"/></svg><div><strong>Copia opcional en tu Google Drive</strong><p>MausFit pide acceso a Google Drive solo si activas la copia automática. Tus datos y fotos se cifran antes de subirse a una carpeta privada de la app, que no puede ver el resto de tu Drive.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-robot"/></svg><div><strong>IA sin conexión</strong><p>El asistente se ejecuta dentro del móvil. Tus preguntas no salen de él.</p></div></li>
+            <li><svg aria-hidden="true"><use href="#i-trash"/></svg><div><strong>Puedes borrarlo todo</strong><p>Desde los ajustes de la app, cuando quieras.</p></div></li>
+          </ul>
+          <a href="privacidad.html">Ver la política de privacidad</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Novedades</h2>
+        <p class="suave">Diciembre de 2026</p>
+        <ul class="lista">
+          <li>Copia automática y cifrada en tu Google Drive.</li>
+          <li>Textos más claros en toda la app.</li>
+          <li>El teclado ya no tapa los campos al escribir.</li>
         </ul>
-      </div>
-      <div class="movil"><img loading="lazy" src="img/discos.webp" alt="Calculadora de discos con 102,5 kilos: 25, 15 y 1,25 por lado" width="600" height="1238"></div>
-    </section>
+      </section>
+
+      <section id="preguntas">
+        <h2>Preguntas frecuentes</h2>
+        <details class="pregunta"><summary>¿Está terminada?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>No. MausFit está en desarrollo y cambia con frecuencia. Cuando haya una versión para descargar, la encontrarás en esta página.</p></details>
+        <details class="pregunta"><summary>¿Cómo se instala?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>MausFit no está en Google Play: se instala con un archivo APK. Cuando el botón Instalar esté activo, púlsalo desde tu móvil, abre el archivo y, si Android lo pide, autoriza a tu navegador a instalar aplicaciones.</p></details>
+        <details class="pregunta"><summary>¿Cómo se actualiza?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Descarga la versión nueva e instálala encima de la anterior. No desinstales la app antes: se borrarían tus datos.</p></details>
+        <details class="pregunta"><summary>¿Funciona sin internet?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Sí. Solo necesitas conexión para descargar la IA una vez, abrir enlaces externos y guardar la copia automática, si la activas.</p></details>
+        <details class="pregunta"><summary>¿Qué móvil necesito para la IA?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Uno con al menos 6 GB de RAM y espacio para descargar unos 1,1 GB. El resto de la app funciona sin ella.</p></details>
+        <details class="pregunta"><summary>¿Habrá versión para iPhone?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>De momento, MausFit es solo para Android.</p></details>
+      </section>
+    </div>
+
+    <aside>
+      <section>
+        <h2>Contacto de la app</h2>
+        <ul class="contacto">
+          <li><a href="mailto:mausfitcontacto@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>Correo de asistencia<small>mausfitcontacto@gmail.com</small></span></a></li>
+          <li><a href="privacidad.html"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Política de privacidad<small>Qué datos usa y dónde se guardan</small></span></a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Más información</h2>
+        <dl>
+          <div><dt>Estado</dt><dd>En desarrollo</dd></div>
+          <div><dt>Precio</dt><dd>Gratis</dd></div>
+          <div><dt>Requiere</dt><dd>Android 7 o superior</dd></div>
+          <div><dt>Idioma</dt><dd>Español</dd></div>
+          <div><dt>Anuncios</dt><dd>No</dd></div>
+          <div><dt>Cuenta</dt><dd>No hace falta</dd></div>
+        </dl>
+      </section>
+    </aside>
   </div>
-
-  <section class="panel" id="privacidad">
-    <div class="ancho bloque">
-      <h2>Tus datos son tuyos</h2>
-      <p class="suave">MausFit no tiene servidores propios, ni publicidad, ni seguimiento.</p>
-      <ul class="rejilla">
-        <li><h3>En tu móvil y cifrados</h3><p>Perfil, sesiones, medidas y notas se guardan en una base de datos cifrada. No necesitas crear una cuenta.</p></li>
-        <li><h3>Copia opcional en tu Google Drive</h3><p>Si la activas, tus datos y fotos se cifran antes de subirse a una carpeta privada de MausFit. La app no puede ver el resto de tu Drive.</p></li>
-        <li><h3>IA sin conexión</h3><p>El asistente se ejecuta dentro del móvil. Tus preguntas no salen de él.</p></li>
-      </ul>
-      <p style="margin-top:28px"><a href="privacidad.html">Leer la política de privacidad</a></p>
-    </div>
-  </section>
-
-  <section class="ancho bloque" id="instalar">
-    <h2>Instálala en tres pasos</h2>
-    <p class="suave">MausFit todavía no está en Google Play: se instala con un archivo APK.</p>
-    <ol class="rejilla pasos">
-      <li><h3>Descarga el archivo</h3><p>Pulsa el botón desde tu móvil Android. Ocupa bastante, así que es mejor usar Wi-Fi.</p></li>
-      <li><h3>Permite la instalación</h3><p>Abre el archivo. Si Android lo pide, autoriza a tu navegador a instalar aplicaciones.</p></li>
-      <li><h3>Empieza a entrenar</h3><p>Responde a unas preguntas y MausFit te propondrá tus primeras rutinas.</p></li>
-    </ol>
-    <div class="botones">
-      <a class="boton pronto" aria-disabled="true" data-descarga="Descargar MausFit">Próximamente en Android</a>
-    </div>
-    <p class="suave" data-version>Para Android 7 o superior</p>
-  </section>
-
-  <section class="panel" id="preguntas">
-    <div class="ancho bloque preguntas">
-      <h2>Preguntas frecuentes</h2>
-      <details><summary>¿Está terminada?</summary><p>No. MausFit está en desarrollo y recibirá mejoras con frecuencia. Puedes encontrar fallos: si ves alguno, escríbenos.</p></details>
-      <details><summary>¿Cómo la actualizo?</summary><p>Descarga aquí la versión nueva e instálala encima de la anterior. No desinstales la app antes: se borrarían tus datos.</p></details>
-      <details><summary>¿Cuánto cuesta?</summary><p>Nada. Es gratuita y sin ánimo de lucro, sin anuncios ni compras.</p></details>
-      <details><summary>¿Funciona sin internet?</summary><p>Sí. Solo necesitas conexión para descargar la IA una vez, abrir enlaces externos y guardar la copia automática, si la activas.</p></details>
-      <details><summary>¿Qué móvil necesito para la IA?</summary><p>Uno con al menos 6 GB de RAM y espacio para descargar unos 1,1 GB. El resto de la app funciona sin ella.</p></details>
-      <details><summary>¿Habrá versión para iPhone?</summary><p>De momento, MausFit solo está disponible para Android.</p></details>
-    </div>
-  </section>
 </main>
 
 <footer class="pie">
   <div class="ancho">
+    <span>MausFit</span>
     <a href="privacidad.html">Política de privacidad</a>
-    <a href="mailto:mausfitcontacto@gmail.com">mausfitcontacto@gmail.com</a>
-    <p>MausFit ofrece información general de entrenamiento y nutrición. No sustituye el consejo de un profesional sanitario.</p>
+    <a href="mailto:mausfitcontacto@gmail.com">Contacto</a>
   </div>
 </footer>
+
+<dialog id="visor" aria-label="Captura ampliada">
+  <button type="button" class="redondo cerrar" data-cerrar aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  <button type="button" class="redondo antes" data-mover="-1" aria-label="Captura anterior"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+  <figure><img alt="" width="600" height="1238"><figcaption aria-live="polite"></figcaption></figure>
+  <button type="button" class="redondo despues" data-mover="1" aria-label="Captura siguiente"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+</dialog>
 </body>
 </html>
