@@ -3,34 +3,157 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MausFit · App de entrenamiento gratuita</title>
-  <meta name="description" content="MausFit es una app de gimnasio gratuita y sin anuncios: rutinas, progreso, calculadoras e inteligencia artificial en tu propio móvil.">
+  <title>MausFit · La app gratuita para entrenar fuerza</title>
+  <meta name="description" content="Rutinas, progreso, calculadoras e inteligencia artificial en tu propio móvil. MausFit es gratis, sin anuncios y sin cuenta obligatoria.">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta property="og:title" content="MausFit · La app gratuita para entrenar fuerza">
+  <meta property="og:description" content="Rutinas, progreso y calculadoras. Gratis, sin anuncios y con tus datos en tu móvil.">
+  <meta property="og:image" content="https://mausfit.github.io/icon.png">
+  <meta property="og:url" content="https://mausfit.github.io/">
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="estilo.css">
+  <script src="descarga.js" defer></script>
 </head>
 <body>
-<main>
-  <header class="portada">
-    <img src="icon.png" alt="Icono de MausFit" width="128" height="128">
-    <h1>MausFit</h1>
-    <p>Tu entrenamiento de fuerza, en orden. Una app gratuita, sin anuncios y sin ánimo de lucro.</p>
-    <span class="estado">Próximamente en Android</span>
-  </header>
+<header class="barra">
+  <div class="ancho">
+    <a class="marca" href="#inicio"><img src="icon.png" alt="" width="38" height="38">MausFit</a>
+    <nav aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#instalar">Instalación</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="boton chico" href="#instalar">Descargar</a>
+  </div>
+</header>
 
-  <h2>Qué puedes hacer</h2>
-  <ul class="tarjetas">
-    <li><strong>Entrenar con un plan</strong>Crea tus rutinas o elige planes y métodos según tu objetivo, tu nivel y tu material.</li>
-    <li><strong>Ver tu progreso</strong>Récords, medidas, fotos, estadísticas y un mapa muscular que cambia de color al ganar fuerza.</li>
-    <li><strong>Resolver dudas</strong>El Ratón Sabio responde con una inteligencia artificial que funciona dentro de tu móvil.</li>
-    <li><strong>Calcular sin esfuerzo</strong>Repetición máxima, calentamiento, discos, calorías y macronutrientes.</li>
-  </ul>
+<main id="inicio">
+  <section class="portada">
+    <div class="ancho">
+      <div>
+        <span class="etiqueta">Versión de prueba · en desarrollo</span>
+        <h1>Entrena con un plan. <em>Progresa de verdad.</em></h1>
+        <p class="grande">MausFit organiza tus rutinas, propone el peso de cada serie y te enseña cómo mejora cada músculo. Gratis y sin anuncios.</p>
+        <div class="botones">
+          <a class="boton pronto" aria-disabled="true" data-descarga="Descargar para Android">Próximamente en Android</a>
+          <a class="boton claro" href="#funciones">Ver funciones</a>
+        </div>
+        <p class="suave" data-version>Para Android 7 o superior</p>
+      </div>
+      <div class="pareja">
+        <div class="movil"><img src="img/explorar.webp" alt="" width="600" height="1238"></div>
+        <div class="movil"><img src="img/progreso.webp" alt="Pantalla Progreso: un ratón musculado con cada músculo coloreado según su rango de fuerza" width="600" height="1238"></div>
+      </div>
+    </div>
+  </section>
 
-  <h2>Tus datos son tuyos</h2>
-  <p>MausFit no tiene servidores: todo se guarda cifrado en tu móvil. Si quieres, puedes activar una copia automática en tu propio Google Drive.</p>
+  <section class="cifras" aria-label="MausFit en cifras">
+    <ul class="ancho">
+      <li><strong>+850</strong>ejercicios</li>
+      <li><strong>9</strong>métodos de entrenamiento</li>
+      <li><strong>+500</strong>términos explicados</li>
+      <li><strong>0 €</strong>sin anuncios ni pagos</li>
+    </ul>
+  </section>
 
-  <h2>Por qué pide acceso a Google Drive</h2>
-  <p>Solo si activas la copia automática. MausFit usa una carpeta privada creada para la app, donde guarda tus datos y fotos cifrados para que puedas recuperarlos en otro móvil. No puede ver ni modificar el resto de tu Drive. Más detalles en la <a href="privacidad.html">política de privacidad</a>.</p>
+  <div class="ancho" id="funciones">
+    <section class="funcion">
+      <div>
+        <h2>Rutinas que encajan contigo</h2>
+        <p>Elige entre rutinas, planes de varias semanas y métodos conocidos, o crea los tuyos desde cero.</p>
+        <ul>
+          <li>Filtros por objetivo, nivel, material y tiempo</li>
+          <li>Porcentaje de eficacia para tu objetivo, explicado</li>
+          <li>Peso recomendado según tu última sesión</li>
+        </ul>
+      </div>
+      <div class="movil"><img loading="lazy" src="img/explorar.webp" alt="Pantalla Explorar con rutinas y su eficacia para el objetivo elegido" width="600" height="1238"></div>
+    </section>
+    <section class="funcion">
+      <div>
+        <h2>Tu evolución, a la vista</h2>
+        <p>Cada sesión queda registrada y se convierte en gráficas claras, sin hojas de cálculo.</p>
+        <ul>
+          <li>Récords, volumen, series y tiempo</li>
+          <li>Medidas corporales y fotos de progreso</li>
+          <li>Siete rangos de fuerza por músculo, de Hierro a Maestro</li>
+        </ul>
+      </div>
+      <div class="movil"><img loading="lazy" src="img/evolucion.webp" alt="Pantalla Mi evolución con gráficas de entrenos, volumen, series y tiempo" width="600" height="1238"></div>
+    </section>
+    <section class="funcion">
+      <div>
+        <h2>Aprende a hacerlo bien</h2>
+        <p>Cada ejercicio tiene su ficha con los músculos que trabaja y cómo se hace.</p>
+        <ul>
+          <li>Guías de respiración, técnica y seguridad</li>
+          <li>Diccionario del gimnasio de la A a la Z</li>
+          <li>Ratón Sabio: un asistente de IA opcional que funciona sin conexión</li>
+        </ul>
+      </div>
+      <div class="movil"><img loading="lazy" src="img/ejercicio.webp" alt="Ficha del press de banca con los músculos implicados y la técnica" width="600" height="1238"></div>
+    </section>
+    <section class="funcion">
+      <div>
+        <h2>Las cuentas, resueltas</h2>
+        <p>Calculadoras pensadas para usarlas entre serie y serie.</p>
+        <ul>
+          <li>Discos que van en cada lado de la barra</li>
+          <li>Repetición máxima y series de calentamiento</li>
+          <li>Calorías y macronutrientes para tu objetivo</li>
+        </ul>
+      </div>
+      <div class="movil"><img loading="lazy" src="img/discos.webp" alt="Calculadora de discos con 102,5 kilos: 25, 15 y 1,25 por lado" width="600" height="1238"></div>
+    </section>
+  </div>
+
+  <section class="panel" id="privacidad">
+    <div class="ancho bloque">
+      <h2>Tus datos son tuyos</h2>
+      <p class="suave">MausFit no tiene servidores propios, ni publicidad, ni seguimiento.</p>
+      <ul class="rejilla">
+        <li><h3>En tu móvil y cifrados</h3><p>Perfil, sesiones, medidas y notas se guardan en una base de datos cifrada. No necesitas crear una cuenta.</p></li>
+        <li><h3>Copia opcional en tu Google Drive</h3><p>Si la activas, tus datos y fotos se cifran antes de subirse a una carpeta privada de MausFit. La app no puede ver el resto de tu Drive.</p></li>
+        <li><h3>IA sin conexión</h3><p>El asistente se ejecuta dentro del móvil. Tus preguntas no salen de él.</p></li>
+      </ul>
+      <p style="margin-top:28px"><a href="privacidad.html">Leer la política de privacidad</a></p>
+    </div>
+  </section>
+
+  <section class="ancho bloque" id="instalar">
+    <h2>Instálala en tres pasos</h2>
+    <p class="suave">MausFit todavía no está en Google Play: se instala con un archivo APK.</p>
+    <ol class="rejilla pasos">
+      <li><h3>Descarga el archivo</h3><p>Pulsa el botón desde tu móvil Android. Ocupa bastante, así que es mejor usar Wi-Fi.</p></li>
+      <li><h3>Permite la instalación</h3><p>Abre el archivo. Si Android lo pide, autoriza a tu navegador a instalar aplicaciones.</p></li>
+      <li><h3>Empieza a entrenar</h3><p>Responde a unas preguntas y MausFit te propondrá tus primeras rutinas.</p></li>
+    </ol>
+    <div class="botones">
+      <a class="boton pronto" aria-disabled="true" data-descarga="Descargar MausFit">Próximamente en Android</a>
+    </div>
+    <p class="suave" data-version>Para Android 7 o superior</p>
+  </section>
+
+  <section class="panel" id="preguntas">
+    <div class="ancho bloque preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <details><summary>¿Está terminada?</summary><p>No. MausFit está en desarrollo y recibirá mejoras con frecuencia. Puedes encontrar fallos: si ves alguno, escríbenos.</p></details>
+      <details><summary>¿Cómo la actualizo?</summary><p>Descarga aquí la versión nueva e instálala encima de la anterior. No desinstales la app antes: se borrarían tus datos.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Nada. Es gratuita y sin ánimo de lucro, sin anuncios ni compras.</p></details>
+      <details><summary>¿Funciona sin internet?</summary><p>Sí. Solo necesitas conexión para descargar la IA una vez, abrir enlaces externos y guardar la copia automática, si la activas.</p></details>
+      <details><summary>¿Qué móvil necesito para la IA?</summary><p>Uno con al menos 6 GB de RAM y espacio para descargar unos 1,1 GB. El resto de la app funciona sin ella.</p></details>
+      <details><summary>¿Habrá versión para iPhone?</summary><p>De momento, MausFit solo está disponible para Android.</p></details>
+    </div>
+  </section>
 </main>
-<footer><a href="privacidad.html">Política de privacidad</a> · MausFit ofrece información general y no sustituye el consejo de un profesional sanitario.</footer>
+
+<footer class="pie">
+  <div class="ancho">
+    <a href="privacidad.html">Política de privacidad</a>
+    <a href="mailto:mausfitcontacto@gmail.com">mausfitcontacto@gmail.com</a>
+    <p>MausFit ofrece información general de entrenamiento y nutrición. No sustituye el consejo de un profesional sanitario.</p>
+  </div>
+</footer>
 </body>
 </html>
