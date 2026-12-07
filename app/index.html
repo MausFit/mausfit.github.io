@@ -32,9 +32,8 @@ svg text { font-family: system-ui, sans-serif; }
   [data-pantalla~=estrecha]:has([data-tarjeta]) { max-width: 640px; }
   [data-pantalla~=estrecha] > :has(> [data-tarjeta]:only-child) { flex-basis: 40%; }
   [data-pantalla~=apilada] > [data-tarjeta] { flex: 1 1 100% !important; } /* el calendario lleva su propio `flex` */
-  [data-fila] { flex-direction: row; }
-  [data-fila] > * { flex: 1 1 0; }
-  :is([data-pantalla], [data-fila]) > * > [data-tarjeta]:only-child { flex-grow: 1; }
+  [data-fila] { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  :is([data-pantalla], [data-fila], [data-parejas]) > * > [data-tarjeta]:only-child { flex-grow: 1; }
   /* Los desplegables, en una ventana centrada en lugar de pegados abajo */
   [data-fondo] { justify-content: center !important; }
   [data-hoja] { width: 100%; max-width: 480px; align-self: center; border-radius: 18px !important; }
@@ -56,6 +55,6 @@ svg text { font-family: system-ui, sans-serif; }
 <body>
 <noscript>Activa JavaScript para usar MausFit.</noscript>
 <div id="root"></div>
-<script src="/app/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/app/_expo/static/js/web/__common-e0fc868425d11fdade5d7fa17a569860.js" defer></script><script src="/app/_expo/static/js/web/entry-b44b9830e318a07fd3c82bca50081a52.js" defer></script>
+<script src="/app/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/app/_expo/static/js/web/__common-938c591de7370b263b32c797359af340.js" defer></script><script src="/app/_expo/static/js/web/entry-a7221dafdf1977d236435d56f538b17a.js" defer></script>
 </body>
 </html>
