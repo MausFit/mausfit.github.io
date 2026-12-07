@@ -17,19 +17,45 @@ body { overflow: hidden; }
 * { scrollbar-color: #6B6B76 transparent; }
 #root { display: flex; height: 100%; flex: 1; }
 svg text { font-family: system-ui, sans-serif; }
-/* Ventana ancha: las tarjetas en columnas y lo demás (títulos, gráficos) a todo el ancho. Una tarjeta sin otra al lado también lo ocupa todo. */
+/* Windows: los títulos en negrita normal (en 800 y 900 usaría Segoe UI Black, que se ve tosca) */
+@font-face { font-family: "Segoe UI"; src: local("SegoeUI"), local("Segoe UI"); font-weight: 100 500; }
+@font-face { font-family: "Segoe UI"; src: local("SegoeUI-Semibold"), local("Segoe UI Semibold"); font-weight: 600; }
+@font-face { font-family: "Segoe UI"; src: local("SegoeUI-Bold"), local("Segoe UI Bold"); font-weight: 700 900; }
+/* Ventana ancha: las tarjetas seguidas van en columnas de la misma altura, sin huecos, y lo demás (títulos, gráficos) a todo el ancho.
+   Una tarjeta es `data-tarjeta` o un botón que solo contiene una. */
 [data-pantalla] { width: 100%; max-width: 720px; margin: 0 auto; }
 @media (min-width: 900px) {
-  [data-pantalla]:has([data-tarjeta]) { max-width: 1000px; }
-  [data-pantalla]:has(> [data-tarjeta] + [data-tarjeta], > [data-tarjeta] + * > [data-tarjeta]:only-child, > * > [data-tarjeta]:only-child) { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); align-items: start; max-width: 1400px; }
-  [data-pantalla] > * { grid-column: 1 / -1; }
-  [data-pantalla] > :is([data-tarjeta], :has(> [data-tarjeta]:only-child)):is(:has(+ [data-tarjeta], + * > [data-tarjeta]:only-child), [data-tarjeta] + *, :has(> [data-tarjeta]:only-child) + *) { grid-column: auto; }
+  [data-pantalla]:has([data-tarjeta]) { max-width: 1400px; flex-flow: row wrap; align-content: flex-start; }
+  [data-pantalla]:has(> [data-tarjeta]:only-child) { max-width: 1000px; }
+  [data-pantalla]:has([data-tarjeta]) > * { flex: 1 1 100%; min-width: 0; } /* sin tarjetas es una columna: un 100% de alto solaparía los textos */
+  [data-pantalla]:has([data-tarjeta]) > :has(> input) { flex-basis: 100% !important; } /* los buscadores llevan su propio `flex` */
+  [data-pantalla~=estrecha]:has([data-tarjeta]) { max-width: 640px; }
+  [data-pantalla~=estrecha] > :has(> [data-tarjeta]:only-child) { flex-basis: 40%; }
+  [data-pantalla~=apilada] > [data-tarjeta] { flex: 1 1 100% !important; } /* el calendario lleva su propio `flex` */
+  [data-fila] { flex-direction: row; }
+  [data-fila] > * { flex: 1 1 0; }
+  :is([data-pantalla], [data-fila]) > * > [data-tarjeta]:only-child { flex-grow: 1; }
+  /* Los desplegables, en una ventana centrada en lugar de pegados abajo */
+  [data-fondo] { justify-content: center !important; }
+  [data-hoja] { width: 100%; max-width: 480px; align-self: center; border-radius: 18px !important; }
+}
+@media (min-width: 1024px) {
+  /* Varias partes pequeñas en una sola caja, separadas por una línea: así cada fila tiene una caja igual a cada lado */
+  [data-tarjeta=grupo] { gap: 0 !important; }
+  [data-tarjeta=grupo] > * { flex-grow: 1; }
+  [data-tarjeta=grupo] > :not(:first-child) { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
+  [data-tarjeta=grupo] > :not(:last-child) { border-bottom-width: 0 !important; border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+  [data-parejas] { display: grid; grid-template-columns: 1fr 1fr; }
+  /* Una tarjeta plegada no se estira hasta la altura de la de al lado */
+  [data-pantalla] > [data-tarjeta]:has(> [aria-expanded=false]:first-child) { align-self: flex-start; }
+  /* Tarjetas seguidas: de dos en dos. Si son impares, la última no se estira */
+  [data-pantalla] > :is([data-tarjeta], :has(> [data-tarjeta]:only-child)):is(:has(+ [data-tarjeta], + * > [data-tarjeta]:only-child), [data-tarjeta] + *, :has(> [data-tarjeta]:only-child) + *) { flex: 0 0 calc(50% - 6px); }
 }
 </style>
 <link rel="icon" href="/app/favicon.ico"/></head>
 <body>
 <noscript>Activa JavaScript para usar MausFit.</noscript>
 <div id="root"></div>
-<script src="/app/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/app/_expo/static/js/web/__common-5cde9159faa8d1ed5fa697bd71123a13.js" defer></script><script src="/app/_expo/static/js/web/entry-6edf13a0e897a0444449ccaa1c7b76c4.js" defer></script>
+<script src="/app/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/app/_expo/static/js/web/__common-e0fc868425d11fdade5d7fa17a569860.js" defer></script><script src="/app/_expo/static/js/web/entry-b44b9830e318a07fd3c82bca50081a52.js" defer></script>
 </body>
 </html>
