@@ -36,7 +36,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Botones */
 .boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 8px 24px; border: 1px solid var(--acento); border-radius: 14px; background: var(--acento); color: #1f1800; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .boton:hover { filter: brightness(1.08); }
-.boton.pronto { background: #ffc9331f; border-color: #ffc93366; color: var(--acento); cursor: default; filter: none; }
 .boton.claro { background: none; border-color: var(--linea); color: var(--texto); }
 .boton.claro svg { width: 20px; height: 20px; }
 .boton.chico { min-height: 44px; font-size: .92rem; }
