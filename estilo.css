@@ -92,6 +92,12 @@ summary::-webkit-details-marker { display: none; }
 .pregunta[open] svg { transform: rotate(180deg); }
 .pregunta p { padding: 0 40px 18px 0; color: var(--suave); }
 dl { margin-top: 20px; }
+.tabla { margin: 12px 0 24px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+th, td { padding: 10px 8px; border-top: 1px solid var(--linea); text-align: center; }
+thead th, thead td { border-top: 0; vertical-align: bottom; }
+thead strong { color: var(--acento); }
+tbody th { padding-left: 0; text-align: left; font-weight: 400; color: var(--suave); }
 dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--linea); font-size: .92rem; }
 dt { color: var(--suave); }
 

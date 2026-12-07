@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover">
+<title>MausFit</title>
+<meta name="description" content="MausFit en el navegador: rutinas, registro de entrenos y progreso por músculo.">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="manifest" href="/app/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MausFit">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="/app/icon.png">
+<style>
+html, body { height: 100%; background: #0B0B0D; }
+body { overflow: hidden; }
+* { scrollbar-color: #6B6B76 transparent; }
+#root { display: flex; height: 100%; flex: 1; }
+svg text { font-family: system-ui, sans-serif; }
+/* Ventana ancha: las tarjetas en columnas y lo demás (títulos, gráficos) a todo el ancho. Una tarjeta sin otra al lado también lo ocupa todo. */
+[data-pantalla] { width: 100%; max-width: 720px; margin: 0 auto; }
+@media (min-width: 900px) {
+  [data-pantalla]:has([data-tarjeta]) { max-width: 1000px; }
+  [data-pantalla]:has(> [data-tarjeta] + [data-tarjeta], > [data-tarjeta] + * > [data-tarjeta]:only-child, > * > [data-tarjeta]:only-child) { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); align-items: start; max-width: 1400px; }
+  [data-pantalla] > * { grid-column: 1 / -1; }
+  [data-pantalla] > :is([data-tarjeta], :has(> [data-tarjeta]:only-child)):is(:has(+ [data-tarjeta], + * > [data-tarjeta]:only-child), [data-tarjeta] + *, :has(> [data-tarjeta]:only-child) + *) { grid-column: auto; }
+}
+</style>
+<link rel="icon" href="/app/favicon.ico"/></head>
+<body>
+<noscript>Activa JavaScript para usar MausFit.</noscript>
+<div id="root"></div>
+<script src="/app/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/app/_expo/static/js/web/__common-a9c67fc611b2b8cabcd625d9120b7214.js" defer></script><script src="/app/_expo/static/js/web/entry-452a13e1d3f7442a9c855eb6008dc051.js" defer></script>
+</body>
+</html>

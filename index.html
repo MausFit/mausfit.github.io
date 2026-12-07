@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0b0d">
   <meta property="og:title" content="MausFit · Entrena fuerza con un plan">
-  <meta property="og:description" content="Rutinas, progreso y calculadoras. Gratis, sin anuncios y con tus datos en tu móvil.">
+  <meta property="og:description" content="Rutinas, progreso y calculadoras. Gratis, sin anuncios y con tus datos en tu dispositivo.">
   <meta property="og:image" content="https://mausfit.github.io/icon.png">
   <meta property="og:url" content="https://mausfit.github.io/">
   <link rel="icon" href="favicon.png">
@@ -60,7 +60,8 @@
         <p>Entrena fuerza con un plan y mira cómo mejora cada músculo.</p>
       </div>
       <div class="acciones">
-        <a class="boton" href="https://github.com/marcovarasperez/MausFit-Releases/releases/latest">Descargar para Android</a>
+        <a class="boton" href="app/">Usar en el navegador</a>
+        <a class="boton claro" href="https://github.com/marcovarasperez/MausFit-Releases/releases/latest">Descargar para Android o Windows</a>
         <button class="boton claro" type="button" data-compartir><svg aria-hidden="true"><use href="#i-share"/></svg><span aria-live="polite">Compartir</span></button>
       </div>
       <p class="nota" data-version>Versión de prueba, en desarrollo.</p>
@@ -114,7 +115,7 @@
           <li class="tarjeta"><svg aria-hidden="true"><use href="#i-robot"/></svg><h3>Ratón Sabio</h3><p>Asistente de IA que responde dentro del móvil.</p></li>
           <li class="tarjeta"><svg aria-hidden="true"><use href="#i-book"/></svg><h3>Diccionario</h3><p>Más de 500 términos del gimnasio explicados.</p></li>
           <li class="tarjeta"><svg aria-hidden="true"><use href="#i-tape"/></svg><h3>Medidas</h3><p>Peso, contornos y grasa corporal a lo largo del tiempo.</p></li>
-          <li class="tarjeta"><svg aria-hidden="true"><use href="#i-camera"/></svg><h3>Fotos de progreso</h3><p>Compara tu cambio. Se guardan en tu móvil.</p></li>
+          <li class="tarjeta"><svg aria-hidden="true"><use href="#i-camera"/></svg><h3>Fotos de progreso</h3><p>Compara tu cambio. Se guardan en tu dispositivo.</p></li>
           <li class="tarjeta"><svg aria-hidden="true"><use href="#i-calendar"/></svg><h3>Calendario</h3><p>Los días que has entrenado, de un vistazo.</p></li>
     </ul>
   </section>
@@ -139,11 +140,21 @@
       <h2>Tus datos son tuyos</h2>
       <p>MausFit no tiene servidores propios, ni publicidad, ni seguimiento. No necesitas crear una cuenta.</p>
       <ul class="dos">
-        <li><svg aria-hidden="true"><use href="#i-lock"/></svg><div><h3>Cifrados en tu móvil</h3><p>Perfil, sesiones, medidas y notas se guardan en una base de datos cifrada.</p></div></li>
-        <li><svg aria-hidden="true"><use href="#i-cloud"/></svg><div><h3>Copia opcional en tu Google Drive</h3><p>MausFit pide acceso a Google Drive solo si activas la copia automática. Tus datos y fotos se cifran antes de subirse a una carpeta privada de la app, que no puede ver el resto de tu Drive.</p></div></li>
-        <li><svg aria-hidden="true"><use href="#i-robot"/></svg><div><h3>IA sin conexión</h3><p>El asistente se ejecuta dentro del móvil. Tus preguntas no salen de él.</p></div></li>
+        <li><svg aria-hidden="true"><use href="#i-lock"/></svg><div><h3>En tu dispositivo</h3><p>La app de Android los guarda en una base de datos cifrada. Las versiones web y de Windows, en tu navegador o en tu ordenador y sin cifrar: no las uses en un ordenador compartido.</p></div></li>
+        <li><svg aria-hidden="true"><use href="#i-cloud"/></svg><div><h3>Copia opcional en tu Google Drive</h3><p>En la app de Android, MausFit pide acceso a Google Drive solo si activas la copia automática. Tus datos y fotos se cifran antes de subirse a una carpeta privada de la app, que no puede ver el resto de tu Drive.</p></div></li>
+        <li><svg aria-hidden="true"><use href="#i-robot"/></svg><div><h3>IA sin conexión</h3><p>El asistente está en la app de Android y se ejecuta dentro del móvil. Tus preguntas no salen de él.</p></div></li>
         <li><svg aria-hidden="true"><use href="#i-trash"/></svg><div><h3>Puedes borrarlo todo</h3><p>Desde los ajustes de la app, cuando quieras.</p></div></li>
       </ul>
+      <h3>Nivel de seguridad de cada versión</h3>
+      <div class="tabla"><table>
+        <thead><tr><td></td><th scope="col">Android<br><strong>Alta</strong></th><th scope="col">Web y Windows<br><strong>Básica</strong></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tus datos no se envían a servidores de MausFit</th><td>Sí</td><td>Sí</td></tr>
+          <tr><th scope="row">Copias cifradas con tu contraseña</th><td>Sí</td><td>Sí</td></tr>
+          <tr><th scope="row">Datos cifrados en el dispositivo</th><td>Sí</td><td>No</td></tr>
+          <tr><th scope="row">Protegidos de otras personas que usen tu ordenador o navegador</th><td>No se aplica</td><td>No</td></tr>
+        </tbody>
+      </table></div>
       <p><a href="privacidad.html">Leer la política de privacidad</a></p>
     </div>
   </section>
@@ -151,12 +162,14 @@
   <div class="ancho bloque mitades">
     <section id="preguntas" class="panel grande">
       <h2>Preguntas frecuentes</h2>
-        <details class="pregunta"><summary>¿Está terminada?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>No. MausFit está en desarrollo y cambia con frecuencia. Cuando haya una versión para descargar, la encontrarás en esta página.</p></details>
-        <details class="pregunta"><summary>¿Cómo se instala?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>MausFit no está en Google Play: se instala con un archivo APK. Cuando el botón Descargar esté activo, púlsalo desde tu móvil, abre el archivo y, si Android lo pide, autoriza a tu navegador a instalar aplicaciones.</p></details>
+        <details class="pregunta"><summary>¿Está terminada?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>No. MausFit está en desarrollo y cambia con frecuencia.</p></details>
+        <details class="pregunta"><summary>¿Qué diferencia hay entre las versiones?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>La versión web funciona en cualquier navegador, sin instalar nada. La de Windows es igual, pero funciona sin internet. La app de Android añade la IA, la copia automática y los datos cifrados. Cada una guarda sus propios datos: para pasarlos, guarda una copia y restáurala en la otra. Las fotos no se incluyen.</p></details>
+        <details class="pregunta"><summary>¿Pierdo mis datos si cierro el navegador?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>No, siguen ahí aunque lo cierres o reinicies el dispositivo. Se pierden si borras los datos del navegador o usas el modo incógnito, y no pasan solos a otro navegador. Safari los borra si pasas días sin entrar. Guarda una copia a menudo.</p></details>
+        <details class="pregunta"><summary>¿Cómo se instala?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Pulsa «Descargar para Android o Windows». En Android, baja el archivo .apk, ábrelo y, si lo pide, autoriza a tu navegador a instalar aplicaciones. En Windows, baja el archivo .exe y ábrelo. Windows avisará de que el editor es desconocido, porque el programa no tiene un certificado de pago: pulsa «Más información» y «Ejecutar de todas formas» solo si lo has bajado desde aquí.</p></details>
         <details class="pregunta"><summary>¿Cómo se actualiza?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Descarga la versión nueva e instálala encima de la anterior. No desinstales la app antes: se borrarían tus datos.</p></details>
-        <details class="pregunta"><summary>¿Funciona sin internet?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Sí. Solo necesitas conexión para descargar la IA una vez, abrir enlaces externos y guardar la copia automática, si la activas.</p></details>
+        <details class="pregunta"><summary>¿Funciona sin internet?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Las apps de Android y Windows, sí: solo necesitas conexión para descargar la IA una vez, abrir enlaces externos y guardar la copia automática, si la activas. La versión web necesita internet para abrirse.</p></details>
         <details class="pregunta"><summary>¿Qué móvil necesito para la IA?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Uno con al menos 6 GB de RAM y espacio para descargar unos 1,1 GB. El resto de la app funciona sin ella.</p></details>
-        <details class="pregunta"><summary>¿Habrá versión para iPhone?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>De momento, MausFit es solo para Android.</p></details>
+        <details class="pregunta"><summary>¿Cómo la uso en un iPhone?<svg aria-hidden="true"><use href="#i-down"/></svg></summary><p>Abre la versión web en Safari, pulsa Compartir y «Añadir a pantalla de inicio». Se abrirá como una app. Hazlo antes de empezar a usarla, porque el icono guarda sus datos aparte de Safari.</p></details>
     </section>
     <section class="panel grande">
       <h2>Antes de usarla</h2>
@@ -168,8 +181,8 @@
       <p><a href="condiciones.html">Leer las condiciones de uso</a></p>
       <dl>
         <div><dt>Versión</dt><dd data-numero>1.0.0</dd></div>
-        <div><dt>Tamaño</dt><dd data-tamano>65 MB</dd></div>
-        <div><dt>Sistema</dt><dd>Android 7 o superior</dd></div>
+        <div><dt>Tamaño en Android</dt><dd data-tamano>65 MB</dd></div>
+        <div><dt>Sistema</dt><dd>Android 7, Windows 10 o un navegador</dd></div>
         <div><dt>Idioma</dt><dd>Español</dd></div>
       </dl>
     </section>
