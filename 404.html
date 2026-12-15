@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover">
+<title>MausFit</title>
+<meta name="description" content="MausFit en el navegador: rutinas, registro de entrenos y progreso por músculo.">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="manifest" href="/app/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MausFit">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="/app/icon.png">
+<style>
+html, body { height: 100%; background: #0B0B0D; }
+body { overflow: hidden; }
+* { scrollbar-color: #6B6B76 transparent; }
+#root { display: flex; height: 100%; flex: 1; }
+svg text { font-family: system-ui, sans-serif; }
+/* Windows: los títulos en negrita normal (en 800 y 900 usaría Segoe UI Black, que se ve tosca) */
+@font-face { font-family: "Segoe UI"; src: local("SegoeUI"), local("Segoe UI"); font-weight: 100 500; }
+@font-face { font-family: "Segoe UI"; src: local("SegoeUI-Semibold"), local("Segoe UI Semibold"); font-weight: 600; }
+@font-face { font-family: "Segoe UI"; src: local("SegoeUI-Bold"), local("Segoe UI Bold"); font-weight: 700 900; }
+/* Ventana ancha: las tarjetas seguidas van en columnas de la misma altura, sin huecos, y lo demás (títulos, gráficos) a todo el ancho.
+   Una tarjeta es `data-tarjeta` o un botón que solo contiene una. */
+[data-pantalla] { width: 100%; max-width: 720px; margin: 0 auto; }
+@media (min-width: 900px) {
+  [data-pantalla]:has([data-tarjeta]) { max-width: 1400px; flex-flow: row wrap; align-content: flex-start; }
+  [data-pantalla]:has(> [data-tarjeta]:only-child) { max-width: 1000px; }
+  [data-pantalla]:has([data-tarjeta]) > * { flex: 1 1 100%; min-width: 0; } /* sin tarjetas es una columna: un 100% de alto solaparía los textos */
+  [data-pantalla]:has([data-tarjeta]) > :has(> input) { flex-basis: 100% !important; } /* los buscadores llevan su propio `flex` */
+  [data-pantalla~=estrecha]:has([data-tarjeta]) { max-width: 640px; }
+  [data-pantalla~=estrecha] > :has(> [data-tarjeta]:only-child) { flex-basis: 40%; }
+  [data-pantalla~=apilada] > [data-tarjeta] { flex: 1 1 100% !important; } /* el calendario lleva su propio `flex` */
+  [data-fila] { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  :is([data-pantalla], [data-fila], [data-parejas]) > * > [data-tarjeta]:only-child { flex-grow: 1; }
+  /* Los desplegables, en una ventana centrada en lugar de pegados abajo */
+  [data-fondo] { justify-content: center !important; }
+  [data-hoja] { width: 100%; max-width: 480px; align-self: center; border-radius: 18px !important; }
+}
+@media (min-width: 1024px) {
+  /* Varias partes pequeñas en una sola caja, separadas por una línea: así cada fila tiene una caja igual a cada lado */
+  [data-tarjeta=grupo] { gap: 0 !important; }
+  [data-tarjeta=grupo] > * { flex-grow: 1; }
+  [data-tarjeta=grupo] > :not(:first-child) { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
+  [data-tarjeta=grupo] > :not(:last-child) { border-bottom-width: 0 !important; border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+  [data-parejas] { display: grid; grid-template-columns: 1fr 1fr; }
+  /* Una tarjeta plegada no se estira hasta la altura de la de al lado */
+  [data-pantalla] > [data-tarjeta]:has(> [aria-expanded=false]:first-child) { align-self: flex-start; }
+  /* Tarjetas seguidas: de dos en dos. Si son impares, la última no se estira */
+  [data-pantalla] > :is([data-tarjeta], :has(> [data-tarjeta]:only-child)):is(:has(+ [data-tarjeta], + * > [data-tarjeta]:only-child), [data-tarjeta] + *, :has(> [data-tarjeta]:only-child) + *) { flex: 0 0 calc(50% - 6px); }
+}
+</style>
+<link rel="icon" href="/app/favicon.ico"/></head>
+<body>
+<noscript>Activa JavaScript para usar MausFit.</noscript>
+<div id="root"></div>
+<script src="/app/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/app/_expo/static/js/web/__common-6ea8cf0965b2a0e43418b8031348dbdd.js" defer></script><script src="/app/_expo/static/js/web/entry-571125d79eca043e2533928ee0f3e106.js" defer></script>
+</body>
+</html>

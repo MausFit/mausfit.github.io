@@ -1,0 +1,5 @@
+{
+  "name": "MausFit", "short_name": "MausFit", "lang": "es", "start_url": "/app/", "scope": "/app/", "display": "standalone",
+  "background_color": "#0B0B0D", "theme_color": "#0B0B0D",
+  "icons": [{ "src": "/app/icon.png", "sizes": "1024x1024", "type": "image/png" }]
+}
